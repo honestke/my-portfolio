@@ -12,6 +12,7 @@ const labelClass = "mb-1 block text-sm text-neutral-300";
 export function GalleryImageForm({ error }: { error?: string }) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
+  const [mediaType, setMediaType] = useState<"image" | "video">("image");
 
   return (
     <form
@@ -24,6 +25,28 @@ export function GalleryImageForm({ error }: { error?: string }) {
           {error}
         </div>
       )}
+
+      <div className="flex gap-1 rounded-md border border-neutral-700 p-1">
+        <button
+          type="button"
+          onClick={() => setMediaType("image")}
+          className={`flex-1 rounded px-3 py-1.5 text-sm transition ${
+            mediaType === "image" ? "bg-blue-600 text-white" : "text-neutral-400 hover:text-white"
+          }`}
+        >
+          Image
+        </button>
+        <button
+          type="button"
+          onClick={() => setMediaType("video")}
+          className={`flex-1 rounded px-3 py-1.5 text-sm transition ${
+            mediaType === "video" ? "bg-blue-600 text-white" : "text-neutral-400 hover:text-white"
+          }`}
+        >
+          YouTube Video
+        </button>
+      </div>
+      <input type="hidden" name="media_type" value={mediaType} />
 
       <div>
         <label htmlFor="title" className={labelClass}>
@@ -46,7 +69,25 @@ export function GalleryImageForm({ error }: { error?: string }) {
         <input id="category" name="category" type="text" className={inputClass} />
       </div>
 
-      <FileDropzone name="image" label="Image" accept={{ "image/*": [] }} />
+      {mediaType === "image" ? (
+        <FileDropzone name="image" label="Image" accept={{ "image/*": [] }} />
+      ) : (
+        <div>
+          <label htmlFor="video_url" className={labelClass}>
+            YouTube URL
+          </label>
+          <input
+            id="video_url"
+            name="video_url"
+            type="url"
+            placeholder="https://www.youtube.com/watch?v=..."
+            className={inputClass}
+          />
+          <p className="mt-1 text-xs text-neutral-500">
+            Plays inline in the gallery grid and lightbox — visitors never have to leave the site.
+          </p>
+        </div>
+      )}
 
       <label className="flex items-center gap-2 text-sm text-neutral-300">
         <input type="checkbox" name="published" />

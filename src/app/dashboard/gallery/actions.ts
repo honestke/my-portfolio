@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { extractYouTubeId } from "@/lib/markdown";
 
 type SupabaseClient = Awaited<ReturnType<typeof createClient>>;
 
@@ -29,17 +30,28 @@ export async function createGalleryImage(formData: FormData) {
   const description = (formData.get("description") as string) || null;
   const category = (formData.get("category") as string) || null;
   const published = formData.get("published") === "on";
+  const mediaType = (formData.get("media_type") as string) || "image";
 
-  const file = formData.get("image") as File | null;
-  if (!file || file.size === 0) {
-    redirect(`/dashboard/gallery/new?error=${encodeURIComponent("An image is required")}`);
+  let image_path: string | null = null;
+  let video_id: string | null = null;
+
+  if (mediaType === "video") {
+    const videoUrl = (formData.get("video_url") as string) || "";
+    video_id = videoUrl ? extractYouTubeId(videoUrl) : null;
+    if (!video_id) {
+      redirect(`/dashboard/gallery/new?error=${encodeURIComponent("A valid YouTube URL is required")}`);
+    }
+  } else {
+    const file = formData.get("image") as File | null;
+    if (!file || file.size === 0) {
+      redirect(`/dashboard/gallery/new?error=${encodeURIComponent("An image is required")}`);
+    }
+    image_path = await uploadAsset(supabase, file as File);
   }
-
-  const image_path = await uploadAsset(supabase, file as File);
 
   const { error } = await supabase
     .from("gallery_images")
-    .insert({ title, description, category, published, image_path });
+    .insert({ title, description, category, published, image_path, video_id });
 
   if (error) {
     redirect(`/dashboard/gallery/new?error=${encodeURIComponent(error.message)}`);

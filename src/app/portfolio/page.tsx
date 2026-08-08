@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { contentAssetUrl } from "@/lib/supabase/storage";
 import { fetchGitHubRepos } from "@/lib/github";
 import type {
+  Bot,
   Certificate,
   Education,
   GalleryImage,
@@ -25,6 +26,7 @@ import { TechUsageChart } from "@/components/TechUsageChart";
 import { FilterableProjects } from "@/components/FilterableProjects";
 import { MasonryGallery } from "@/components/MasonryGallery";
 import { YoutubeVideoCard } from "@/components/YoutubeVideoCard";
+import { BotCard } from "@/components/BotCard";
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -62,6 +64,7 @@ export default async function PortfolioPage() {
     { data: settings },
     { data: galleryImages },
     { data: videos },
+    { data: bots },
   ] = await Promise.all([
     supabase.from("skills").select("*").eq("published", true).order("sort_order", { ascending: true }),
     supabase
@@ -106,6 +109,7 @@ export default async function PortfolioPage() {
       .select("*")
       .eq("published", true)
       .order("published_at", { ascending: false, nullsFirst: false }),
+    supabase.from("bots").select("*").eq("published", true).order("sort_order", { ascending: true }),
   ]);
 
   const repos = await fetchGitHubRepos(settings?.github_username);
@@ -264,6 +268,19 @@ export default async function PortfolioPage() {
               Certifications
             </h2>
             <CertificateWall certificates={certificates as Certificate[]} />
+          </section>
+        )}
+
+        {bots && bots.length > 0 && (
+          <section className="pt-16">
+            <h2 className="font-display mb-8 text-2xl font-semibold text-neutral-900 dark:text-white">
+              Bots
+            </h2>
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              {(bots as Bot[]).map((bot) => (
+                <BotCard key={bot.id} bot={bot} />
+              ))}
+            </div>
           </section>
         )}
 

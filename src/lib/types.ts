@@ -59,8 +59,25 @@ export type GalleryImage = {
   id: string;
   title: string | null;
   description: string | null;
-  image_path: string;
+  image_path: string | null;
+  video_id: string | null;
   category: string | null;
+  sort_order: number;
+  published: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export type BotStatus = "active" | "inactive";
+
+export type Bot = {
+  id: string;
+  name: string;
+  platform: string;
+  description: string | null;
+  status: BotStatus;
+  link_url: string;
+  icon_path: string | null;
   sort_order: number;
   published: boolean;
   created_at: string;

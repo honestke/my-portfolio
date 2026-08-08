@@ -9,6 +9,7 @@ export const dashboardNav: NavItem[] = [
   { label: "Blog", href: "/dashboard/blog" },
   { label: "Research Papers", href: "/dashboard/research-papers" },
   { label: "Certifications", href: "/dashboard/certifications" },
+  { label: "Bots", href: "/dashboard/bots" },
   { label: "Skills", href: "/dashboard/skills" },
   { label: "Work Experience", href: "/dashboard/work-experience" },
   { label: "Education", href: "/dashboard/education" },
