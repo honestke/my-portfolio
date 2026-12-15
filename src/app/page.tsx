@@ -19,8 +19,8 @@ export default async function Home() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "HonestSolution",
-    jobTitle: "Full Stack Developer & AI Integration Specialist",
+    name: "Honest Solutions",
+    jobTitle: "Data Analytics, AI Automation & Web Solutions",
     email: "honestmbeheze@gmail.com",
     url: "/",
     sameAs: settings?.linkedin_url ? [settings.linkedin_url] : [],
@@ -48,10 +48,10 @@ export default async function Home() {
 
       <footer className="border-t border-black/10 px-6 py-10 text-center dark:border-white/10">
         <p className="font-display text-sm font-semibold text-neutral-900 dark:text-white">
-          Honest<span className="text-emerald">Solution</span>
+          Honest<span className="text-emerald"> Solutions</span>
         </p>
         <p className="mt-2 text-xs text-neutral-500">
-          © {new Date().getFullYear()} HonestSolution. Built with Next.js &amp; Supabase.
+          © {new Date().getFullYear()} Honest Solutions. Built with Next.js &amp; Supabase.
         </p>
         <Link
           href="/contact"

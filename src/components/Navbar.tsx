@@ -8,7 +8,9 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Portfolio", href: "/portfolio" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
   { label: "Funzone", href: "/funzone" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
@@ -41,7 +43,7 @@ export function Navbar() {
           }`}
         >
           <Link href="/" className="font-display text-sm font-semibold text-neutral-900 dark:text-white">
-            Honest<span className="text-emerald">Solution</span>
+            Honest<span className="text-emerald"> Solutions</span>
           </Link>
 
           <div className="hidden items-center gap-6 sm:flex">

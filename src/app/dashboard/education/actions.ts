@@ -25,7 +25,7 @@ export async function createEducation(formData: FormData) {
   }
 
   revalidatePath("/dashboard/education");
-  revalidatePath("/portfolio");
+  revalidatePath("/about");
   redirect("/dashboard/education");
 }
 
@@ -40,7 +40,7 @@ export async function updateEducation(formData: FormData) {
   }
 
   revalidatePath("/dashboard/education");
-  revalidatePath("/portfolio");
+  revalidatePath("/about");
   redirect("/dashboard/education");
 }
 
@@ -51,7 +51,7 @@ export async function deleteEducation(formData: FormData) {
   await supabase.from("education").delete().eq("id", id);
 
   revalidatePath("/dashboard/education");
-  revalidatePath("/portfolio");
+  revalidatePath("/about");
 }
 
 export async function toggleEducationPublish(formData: FormData) {
@@ -69,5 +69,5 @@ export async function toggleEducationPublish(formData: FormData) {
   }
 
   revalidatePath("/dashboard/education");
-  revalidatePath("/portfolio");
+  revalidatePath("/about");
 }

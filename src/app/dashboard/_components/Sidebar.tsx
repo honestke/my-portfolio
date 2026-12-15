@@ -15,7 +15,7 @@ export function Sidebar({ unreadCount = 0 }: { unreadCount?: number }) {
   return (
     <>
       <div className="flex items-center justify-between border-b border-neutral-800 bg-neutral-950 px-4 py-3 sm:hidden">
-        <p className="text-sm font-semibold text-white">Portfolio CMS</p>
+        <p className="text-sm font-semibold text-white">Honest Solutions CMS</p>
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -39,7 +39,7 @@ export function Sidebar({ unreadCount = 0 }: { unreadCount?: number }) {
         }`}
       >
         <div className="flex items-center justify-between border-b border-neutral-800 px-5 py-5">
-          <p className="text-sm font-semibold text-white">Portfolio CMS</p>
+          <p className="text-sm font-semibold text-white">Honest Solutions CMS</p>
           <button
             type="button"
             onClick={() => setOpen(false)}

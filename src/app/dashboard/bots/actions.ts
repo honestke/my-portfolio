@@ -51,7 +51,7 @@ export async function createBot(formData: FormData) {
   }
 
   revalidatePath("/dashboard/bots");
-  revalidatePath("/portfolio");
+  revalidatePath("/work");
   redirect("/dashboard/bots");
 }
 
@@ -88,7 +88,7 @@ export async function updateBot(formData: FormData) {
   }
 
   revalidatePath("/dashboard/bots");
-  revalidatePath("/portfolio");
+  revalidatePath("/work");
   redirect("/dashboard/bots");
 }
 
@@ -109,7 +109,7 @@ export async function deleteBot(formData: FormData) {
   await supabase.from("bots").delete().eq("id", id);
 
   revalidatePath("/dashboard/bots");
-  revalidatePath("/portfolio");
+  revalidatePath("/work");
 }
 
 export async function toggleBotPublish(formData: FormData) {
@@ -127,5 +127,5 @@ export async function toggleBotPublish(formData: FormData) {
   }
 
   revalidatePath("/dashboard/bots");
-  revalidatePath("/portfolio");
+  revalidatePath("/work");
 }

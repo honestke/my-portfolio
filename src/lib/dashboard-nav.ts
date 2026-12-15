@@ -5,6 +5,7 @@ export type NavItem = {
 
 export const dashboardNav: NavItem[] = [
   { label: "Overview", href: "/dashboard" },
+  { label: "Services", href: "/dashboard/services" },
   { label: "Projects", href: "/dashboard/projects" },
   { label: "Blog", href: "/dashboard/blog" },
   { label: "Research Papers", href: "/dashboard/research-papers" },
@@ -17,6 +18,7 @@ export const dashboardNav: NavItem[] = [
   { label: "YouTube Videos", href: "/dashboard/youtube-videos" },
   { label: "Resume/CV", href: "/dashboard/resume" },
   { label: "Gallery", href: "/dashboard/gallery" },
+  { label: "Academic Access", href: "/dashboard/access-requests" },
   { label: "Contact Information", href: "/dashboard/contact-information" },
   { label: "Social Media", href: "/dashboard/social-media" },
   { label: "Website Settings", href: "/dashboard/settings" },

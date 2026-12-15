@@ -186,3 +186,28 @@ export type Project = {
   created_at: string;
   updated_at: string;
 };
+
+export type Service = {
+  id: string;
+  title: string;
+  description: string | null;
+  icon: string;
+  sort_order: number;
+  published: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export type AccessRequestStatus = "pending" | "approved" | "revoked";
+
+export type AccessRequest = {
+  id: string;
+  name: string;
+  email: string;
+  reason: string | null;
+  status: AccessRequestStatus;
+  code: string | null;
+  expires_at: string | null;
+  created_at: string;
+  updated_at: string;
+};

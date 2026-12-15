@@ -2,11 +2,22 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, LayoutGrid, Gamepad2, BookOpen, Mail, GitBranch } from "lucide-react";
+import {
+  ArrowUpRight,
+  Briefcase,
+  FolderKanban,
+  Users,
+  Lock,
+  Gamepad2,
+  BookOpen,
+  Mail,
+  GitBranch,
+  type LucideIcon,
+} from "lucide-react";
 import { trackEvent } from "@/lib/track-client";
 
 type GatewayItem = {
-  icon: typeof LayoutGrid;
+  icon: LucideIcon;
   title: string;
   description: string;
   href: string;
@@ -16,10 +27,28 @@ type GatewayItem = {
 function buildItems(githubUsername: string): GatewayItem[] {
   return [
     {
-      icon: LayoutGrid,
-      title: "Portfolio",
-      description: "Skills, experience, projects, certifications & research.",
-      href: "/portfolio",
+      icon: Briefcase,
+      title: "Services",
+      description: "Analytics, AI automation & web solutions for your business.",
+      href: "/services",
+    },
+    {
+      icon: FolderKanban,
+      title: "Work",
+      description: "Selected projects, dashboards, bots & demos.",
+      href: "/work",
+    },
+    {
+      icon: Users,
+      title: "About",
+      description: "Who we are, our skills and experience.",
+      href: "/about",
+    },
+    {
+      icon: Lock,
+      title: "Academic",
+      description: "Research papers, certifications & resume, by access code.",
+      href: "/academic",
     },
     {
       icon: Gamepad2,
@@ -36,7 +65,7 @@ function buildItems(githubUsername: string): GatewayItem[] {
     {
       icon: Mail,
       title: "Contact",
-      description: "Let's talk about opportunities or collaborations.",
+      description: "Tell us about your project and get a quote.",
       href: "/contact",
     },
     {
@@ -53,7 +82,7 @@ export function GatewayGrid({ githubUsername }: { githubUsername: string }) {
   const items = buildItems(githubUsername);
 
   return (
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((item, i) => {
         const Icon = item.icon;
         const card = (

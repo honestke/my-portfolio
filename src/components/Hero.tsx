@@ -83,7 +83,7 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.15 }}
         >
           <h1 className="font-display text-4xl font-bold tracking-tight text-neutral-900 dark:text-white sm:text-6xl">
-            HONESTSOLUTION
+            HONEST SOLUTIONS
           </h1>
           <p className="mt-4 h-8 text-lg font-medium sm:text-2xl">
             <TypingRoles />
@@ -96,8 +96,8 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="max-w-xl text-neutral-600 dark:text-neutral-400"
         >
-          Building data-driven products and clean, thoughtful software —
-          from dashboards to full-stack applications.
+          Data analytics, AI automation and web solutions — honest work that
+          turns your data and ideas into products that perform.
         </motion.p>
 
         <motion.div
@@ -107,10 +107,10 @@ export function Hero() {
           className="flex flex-wrap items-center justify-center gap-4"
         >
           <a
-            href="/portfolio"
+            href="/services"
             className="rounded-full bg-emerald px-6 py-3 text-sm font-medium text-black transition hover:scale-105 hover:brightness-110"
           >
-            View Portfolio
+            Our Services
           </a>
           <a
             href="/contact"

@@ -31,7 +31,7 @@ export async function createExperience(formData: FormData) {
   }
 
   revalidatePath("/dashboard/work-experience");
-  revalidatePath("/portfolio");
+  revalidatePath("/about");
   redirect("/dashboard/work-experience");
 }
 
@@ -49,7 +49,7 @@ export async function updateExperience(formData: FormData) {
   }
 
   revalidatePath("/dashboard/work-experience");
-  revalidatePath("/portfolio");
+  revalidatePath("/about");
   redirect("/dashboard/work-experience");
 }
 
@@ -60,7 +60,7 @@ export async function deleteExperience(formData: FormData) {
   await supabase.from("work_experience").delete().eq("id", id);
 
   revalidatePath("/dashboard/work-experience");
-  revalidatePath("/portfolio");
+  revalidatePath("/about");
 }
 
 export async function toggleExperiencePublish(formData: FormData) {
@@ -81,5 +81,5 @@ export async function toggleExperiencePublish(formData: FormData) {
   }
 
   revalidatePath("/dashboard/work-experience");
-  revalidatePath("/portfolio");
+  revalidatePath("/about");
 }

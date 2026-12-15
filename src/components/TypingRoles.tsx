@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 
 const roles = [
-  "Full Stack Developer",
-  "Data Analyst",
-  "AI Integration Specialist",
-  "Blockchain Developer",
-  "Researcher",
+  "Data Analytics",
+  "Dashboards & Reporting",
+  "AI Automation",
+  "Web Development",
+  "Blockchain Research",
 ];
 
 const TYPING_SPEED = 65;

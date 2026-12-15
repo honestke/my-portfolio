@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, Download } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { contentAssetUrl } from "@/lib/supabase/storage";
+import { hasAcademicAccess } from "@/lib/academic-access";
 import { Navbar } from "@/components/Navbar";
 import { CopyButton } from "@/components/CopyButton";
 
@@ -34,6 +35,11 @@ export default async function ResearchPaperPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+
+  if (!(await hasAcademicAccess())) {
+    redirect("/academic");
+  }
+
   const supabase = await createClient();
 
   const { data: paper } = await supabase
@@ -61,11 +67,11 @@ export default async function ResearchPaperPage({
 
       <article className="mx-auto max-w-3xl px-6 pb-24 pt-32">
         <Link
-          href="/portfolio"
+          href="/academic"
           className="inline-flex items-center gap-1.5 text-sm text-neutral-600 transition hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
         >
           <ArrowLeft size={14} />
-          Back to portfolio
+          Back to academic
         </Link>
 
         <div className="mt-6 flex items-center gap-2 text-xs text-neutral-500">

@@ -6,14 +6,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabase = await createClient();
   const base = await absoluteUrl("");
 
-  const [{ data: posts }, { data: papers }] = await Promise.all([
-    supabase.from("blog_posts").select("slug, updated_at").eq("status", "published"),
-    supabase.from("research_papers").select("slug, updated_at").eq("published", true),
-  ]);
+  const { data: posts } = await supabase
+    .from("blog_posts")
+    .select("slug, updated_at")
+    .eq("status", "published");
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: base, changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/portfolio`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/services`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/work`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/about`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/blog`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/funzone`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/contact`, changeFrequency: "monthly", priority: 0.5 },
@@ -26,12 +28,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  const paperRoutes: MetadataRoute.Sitemap = (papers ?? []).map((paper) => ({
-    url: `${base}/research/${paper.slug}`,
-    lastModified: paper.updated_at,
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
-
-  return [...staticRoutes, ...postRoutes, ...paperRoutes];
+  // Research papers live behind the Academic access code, so they are not listed here.
+  return [...staticRoutes, ...postRoutes];
 }

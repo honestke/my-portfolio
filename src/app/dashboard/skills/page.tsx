@@ -13,7 +13,7 @@ export default async function SkillsPage() {
     <div>
       <h1 className="text-2xl font-semibold text-white">Skills</h1>
       <p className="mt-2 text-sm text-neutral-400">
-        These appear on your /portfolio page, grouped by category.
+        These appear on your /about page, grouped by category.
       </p>
       <div className="mt-6">
         <SkillsManager skills={(skills ?? []) as Skill[]} />

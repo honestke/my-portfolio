@@ -22,7 +22,7 @@ export async function createSkill(formData: FormData) {
   }
 
   revalidatePath("/dashboard/skills");
-  revalidatePath("/portfolio");
+  revalidatePath("/about");
 }
 
 export async function updateSkill(formData: FormData) {
@@ -36,7 +36,7 @@ export async function updateSkill(formData: FormData) {
   }
 
   revalidatePath("/dashboard/skills");
-  revalidatePath("/portfolio");
+  revalidatePath("/about");
 }
 
 export async function deleteSkill(formData: FormData) {
@@ -46,7 +46,7 @@ export async function deleteSkill(formData: FormData) {
   await supabase.from("skills").delete().eq("id", id);
 
   revalidatePath("/dashboard/skills");
-  revalidatePath("/portfolio");
+  revalidatePath("/about");
 }
 
 export async function toggleSkillPublish(formData: FormData) {
@@ -64,5 +64,5 @@ export async function toggleSkillPublish(formData: FormData) {
   }
 
   revalidatePath("/dashboard/skills");
-  revalidatePath("/portfolio");
+  revalidatePath("/about");
 }
