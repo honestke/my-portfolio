@@ -25,19 +25,19 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Honest Co.",
-    template: "%s | Honest Co.",
+    default: "HonestSolution",
+    template: "%s | HonestSolution",
   },
-  description: "Portfolio — Data Analyst & AI Integration Specialist",
+  description: "HonestSolution — Data Analytics, AI Automation & Web Solutions",
   openGraph: {
-    title: "Honest Co.",
-    description: "Portfolio — Data Analyst & AI Integration Specialist",
+    title: "HonestSolution",
+    description: "HonestSolution — Data Analytics, AI Automation & Web Solutions",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Honest Co.",
-    description: "Portfolio — Data Analyst & AI Integration Specialist",
+    title: "HonestSolution",
+    description: "HonestSolution — Data Analytics, AI Automation & Web Solutions",
   },
 };
 
