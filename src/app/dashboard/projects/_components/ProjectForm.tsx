@@ -120,6 +120,16 @@ export function ProjectForm({ action, project, error, thumbnailUrl, fileUrl }: P
       </div>
 
       <div>
+        <label htmlFor="kind" className={labelClass}>
+          Type
+        </label>
+        <select id="kind" name="kind" defaultValue={project?.kind ?? "interactive"} className={inputClass}>
+          <option value="interactive">Interactive — live website, app or demo</option>
+          <option value="physical">Physical — real-world / offline work</option>
+        </select>
+      </div>
+
+      <div>
         <label htmlFor="technologies" className={labelClass}>
           Technologies (comma-separated)
         </label>
@@ -141,9 +151,9 @@ export function ProjectForm({ action, project, error, thumbnailUrl, fileUrl }: P
           <input
             id="demo_url"
             name="demo_url"
-            type="url"
+            type="text"
             defaultValue={project?.demo_url ?? ""}
-            placeholder="https://..."
+            placeholder="https://... or /xavier/index.html"
             className={inputClass}
           />
         </div>

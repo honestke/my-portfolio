@@ -24,7 +24,12 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
-    return [{ source: "/portfolio", destination: "/about", permanent: true }];
+    return [
+      { source: "/portfolio", destination: "/about", permanent: true },
+      // Xavier Imports & Shop is a static site served from public/xavier.
+      { source: "/xavier", destination: "/xavier/index.html", permanent: false },
+      { source: "/xavier/", destination: "/xavier/index.html", permanent: false },
+    ];
   },
 };
 

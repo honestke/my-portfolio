@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
-import type { Bot, GalleryImage, Project, YoutubeVideo } from "@/lib/types";
+import type {
+  Bot,
+  GalleryImage,
+  Project,
+  ProjectArticle,
+  ProjectArticles,
+  YoutubeVideo,
+} from "@/lib/types";
 import { Navbar } from "@/components/Navbar";
 import { FilterableProjects } from "@/components/FilterableProjects";
 import { TechUsageChart } from "@/components/TechUsageChart";
@@ -16,8 +23,13 @@ export const metadata: Metadata = {
 export default async function WorkPage() {
   const supabase = await createClient();
 
-  const [{ data: projects }, { data: galleryImages }, { data: videos }, { data: bots }] =
-    await Promise.all([
+  const [
+    { data: projects },
+    { data: galleryImages },
+    { data: videos },
+    { data: bots },
+    { data: articleRows },
+  ] = await Promise.all([
       supabase
         .from("projects")
         .select("*")
@@ -34,7 +46,18 @@ export default async function WorkPage() {
         .eq("published", true)
         .order("published_at", { ascending: false, nullsFirst: false }),
       supabase.from("bots").select("*").eq("published", true).order("sort_order", { ascending: true }),
+      supabase
+        .from("blog_posts")
+        .select("id, title, slug, project_id")
+        .eq("status", "published")
+        .not("project_id", "is", null)
+        .order("published_at", { ascending: false }),
     ]);
+
+  const articlesByProject: ProjectArticles = {};
+  for (const row of (articleRows ?? []) as ProjectArticle[]) {
+    (articlesByProject[row.project_id] ??= []).push(row);
+  }
 
   const mainProjects = ((projects ?? []) as Project[]).filter(
     (p) => p.category?.toLowerCase() !== "funzone",
@@ -64,7 +87,7 @@ export default async function WorkPage() {
             Our Work
           </h1>
           <p className="mt-2 max-w-xl text-neutral-600 dark:text-neutral-400">
-            Selected projects, dashboards, bots and demos.
+            Our projects, interactive and physical, with the articles behind them.
           </p>
         </div>
 
@@ -75,7 +98,7 @@ export default async function WorkPage() {
               <p className="text-sm text-neutral-500">Projects coming soon.</p>
             </div>
           ) : (
-            <FilterableProjects projects={mainProjects} />
+            <FilterableProjects projects={mainProjects} articles={articlesByProject} />
           )}
         </section>
 

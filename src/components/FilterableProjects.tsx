@@ -2,14 +2,29 @@
 
 import { useMemo, useState } from "react";
 import { Search, LayoutGrid, ListTree } from "lucide-react";
-import type { Project } from "@/lib/types";
+import type { Project, ProjectArticles, ProjectKind } from "@/lib/types";
 import { ProjectsGrid } from "./ProjectsGrid";
 import { Timeline, type TimelineEntry } from "./Timeline";
 
-export function FilterableProjects({ projects }: { projects: Project[] }) {
+const KIND_OPTIONS: { value: "" | ProjectKind; label: string }[] = [
+  { value: "", label: "All" },
+  { value: "interactive", label: "Interactive" },
+  { value: "physical", label: "Physical" },
+];
+
+export function FilterableProjects({
+  projects,
+  articles = {},
+}: {
+  projects: Project[];
+  articles?: ProjectArticles;
+}) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
+  const [kind, setKind] = useState<"" | ProjectKind>("");
   const [view, setView] = useState<"grid" | "timeline">("grid");
+
+  const hasMultipleKinds = useMemo(() => new Set(projects.map((p) => p.kind)).size > 1, [projects]);
 
   const categories = useMemo(
     () => Array.from(new Set(projects.map((p) => p.category).filter((c): c is string => Boolean(c)))),
@@ -24,9 +39,10 @@ export function FilterableProjects({ projects }: { projects: Project[] }) {
         p.description?.toLowerCase().includes(query.toLowerCase()) ||
         p.technologies.some((t) => t.toLowerCase().includes(query.toLowerCase()));
       const matchesCategory = !category || p.category === category;
-      return matchesQuery && matchesCategory;
+      const matchesKind = !kind || p.kind === kind;
+      return matchesQuery && matchesCategory && matchesKind;
     });
-  }, [projects, query, category]);
+  }, [projects, query, category, kind]);
 
   const timelineEntries: TimelineEntry[] = filtered.map((p) => ({
     id: p.id,
@@ -72,6 +88,24 @@ export function FilterableProjects({ projects }: { projects: Project[] }) {
             )}
           </>
         )}
+        {hasMultipleKinds && (
+          <div className="flex shrink-0 gap-1 rounded-md border border-neutral-300 p-1 dark:border-neutral-700">
+            {KIND_OPTIONS.map((option) => (
+              <button
+                key={option.value || "all"}
+                type="button"
+                onClick={() => setKind(option.value)}
+                className={`rounded px-2.5 py-1 text-xs transition ${
+                  kind === option.value
+                    ? "bg-emerald text-black"
+                    : "text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="flex shrink-0 gap-1 rounded-md border border-neutral-300 p-1 dark:border-neutral-700">
           <button
             type="button"
@@ -97,7 +131,7 @@ export function FilterableProjects({ projects }: { projects: Project[] }) {
           <p className="text-sm text-neutral-500">No projects match your search.</p>
         </div>
       ) : view === "grid" ? (
-        <ProjectsGrid projects={filtered} />
+        <ProjectsGrid projects={filtered} articles={articles} />
       ) : (
         <Timeline entries={timelineEntries} />
       )}

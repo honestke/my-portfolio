@@ -11,6 +11,7 @@ export type BlogPost = {
   category: string | null;
   status: BlogPostStatus;
   scheduled_for: string | null;
+  project_id: string | null;
   published_at: string | null;
   created_at: string;
   updated_at: string;
@@ -170,6 +171,8 @@ export type Education = {
   updated_at: string;
 };
 
+export type ProjectKind = "interactive" | "physical";
+
 export type Project = {
   id: string;
   title: string;
@@ -180,6 +183,7 @@ export type Project = {
   thumbnail_path: string | null;
   file_path: string | null;
   demo_url: string | null;
+  kind: ProjectKind;
   github_url: string | null;
   project_date: string | null;
   published: boolean;
@@ -211,3 +215,12 @@ export type AccessRequest = {
   created_at: string;
   updated_at: string;
 };
+
+export type ProjectArticle = {
+  id: string;
+  title: string;
+  slug: string;
+  project_id: string;
+};
+
+export type ProjectArticles = Record<string, ProjectArticle[]>;

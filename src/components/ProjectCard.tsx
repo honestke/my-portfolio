@@ -3,13 +3,20 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
-import { Download, ExternalLink, GitBranch } from "lucide-react";
-import type { Project } from "@/lib/types";
+import Link from "next/link";
+import { Download, ExternalLink, GitBranch, BookOpen } from "lucide-react";
+import type { Project, ProjectArticle } from "@/lib/types";
 import { projectAssetUrl } from "@/lib/supabase/storage";
 import { trackEvent } from "@/lib/track-client";
 import { getFileTypeInfo } from "@/lib/file-type";
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  articles = [],
+}: {
+  project: Project;
+  articles?: ProjectArticle[];
+}) {
   const cardRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0.5);
   const mouseY = useMotionValue(0.5);
@@ -78,6 +85,9 @@ export function ProjectCard({ project }: { project: Project }) {
                 {project.category}
               </span>
             )}
+            <span className="rounded-full bg-gold/15 px-2.5 py-0.5 text-xs font-medium text-gold">
+              {project.kind === "physical" ? "Physical" : "Interactive"}
+            </span>
             {fileType && (
               <span
                 className="rounded-full px-2.5 py-0.5 text-xs font-medium"
@@ -113,6 +123,21 @@ export function ProjectCard({ project }: { project: Project }) {
           </div>
         )}
 
+        {articles.length > 0 && (
+          <div className="mt-4 space-y-1">
+            {articles.map((article) => (
+              <Link
+                key={article.id}
+                href={`/blog/${article.slug}`}
+                className="flex items-center gap-1.5 text-xs text-emerald underline-offset-2 hover:underline"
+              >
+                <BookOpen size={13} className="shrink-0" />
+                <span className="line-clamp-1">Read the article: {article.title}</span>
+              </Link>
+            ))}
+          </div>
+        )}
+
         <div className="mt-5 flex flex-wrap gap-2 pt-1">
           {project.demo_url && (
             <a
@@ -123,7 +148,7 @@ export function ProjectCard({ project }: { project: Project }) {
               className="inline-flex items-center gap-1.5 rounded-md bg-emerald px-3 py-1.5 text-xs font-medium text-black transition hover:brightness-110"
             >
               <ExternalLink size={14} />
-              Preview
+              {project.kind === "interactive" ? "Open live" : "Preview"}
             </a>
           )}
           {fileUrl && (

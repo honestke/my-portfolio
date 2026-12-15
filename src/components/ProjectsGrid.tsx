@@ -1,10 +1,16 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { Project } from "@/lib/types";
+import type { Project, ProjectArticles } from "@/lib/types";
 import { ProjectCard } from "./ProjectCard";
 
-export function ProjectsGrid({ projects }: { projects: Project[] }) {
+export function ProjectsGrid({
+  projects,
+  articles = {},
+}: {
+  projects: Project[];
+  articles?: ProjectArticles;
+}) {
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {projects.map((project, index) => (
@@ -15,7 +21,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.4, delay: Math.min(index * 0.06, 0.3) }}
         >
-          <ProjectCard project={project} />
+          <ProjectCard project={project} articles={articles[project.id]} />
         </motion.div>
       ))}
     </div>

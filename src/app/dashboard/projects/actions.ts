@@ -29,6 +29,7 @@ function readCommonFields(formData: FormData) {
   const slugInput = (formData.get("slug") as string) || title;
   const description = (formData.get("description") as string) || null;
   const category = (formData.get("category") as string) || null;
+  const kind = formData.get("kind") === "physical" ? "physical" : "interactive";
   const technologies = ((formData.get("technologies") as string) || "")
     .split(",")
     .map((t) => t.trim())
@@ -43,6 +44,7 @@ function readCommonFields(formData: FormData) {
     slug: slugify(slugInput),
     description,
     category,
+    kind,
     technologies,
     demo_url,
     github_url,
@@ -80,6 +82,7 @@ export async function createProject(formData: FormData) {
 
   revalidatePath("/dashboard/projects");
   revalidatePath("/");
+  revalidatePath("/work");
   redirect("/dashboard/projects");
 }
 
@@ -129,6 +132,7 @@ export async function updateProject(formData: FormData) {
 
   revalidatePath("/dashboard/projects");
   revalidatePath("/");
+  revalidatePath("/work");
   redirect("/dashboard/projects");
 }
 
@@ -150,6 +154,7 @@ export async function deleteProject(formData: FormData) {
 
   revalidatePath("/dashboard/projects");
   revalidatePath("/");
+  revalidatePath("/work");
 }
 
 export async function togglePublish(formData: FormData) {
@@ -171,4 +176,5 @@ export async function togglePublish(formData: FormData) {
 
   revalidatePath("/dashboard/projects");
   revalidatePath("/");
+  revalidatePath("/work");
 }

@@ -21,6 +21,8 @@ export default async function EditPostPage({
     notFound();
   }
 
+  const { data: projects } = await supabase.from("projects").select("id, title").order("title");
+
   return (
     <div>
       <h1 className="text-2xl font-semibold text-white">Edit Post</h1>
@@ -30,6 +32,7 @@ export default async function EditPostPage({
           post={post}
           error={error}
           featuredImageUrl={blogAssetUrl(post.featured_image_path)}
+          projects={projects ?? []}
         />
       </div>
     </div>

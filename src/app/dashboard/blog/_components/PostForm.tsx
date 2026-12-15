@@ -11,13 +11,14 @@ type Props = {
   post?: BlogPost;
   error?: string;
   featuredImageUrl?: string | null;
+  projects?: { id: string; title: string }[];
 };
 
 const inputClass =
   "w-full rounded-md border border-neutral-700 bg-neutral-950 px-3 py-2 text-sm text-white outline-none focus:border-blue-500";
 const labelClass = "mb-1 block text-sm text-neutral-300";
 
-export function PostForm({ action, post, error, featuredImageUrl }: Props) {
+export function PostForm({ action, post, error, featuredImageUrl, projects = [] }: Props) {
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState(post?.status ?? "draft");
@@ -79,6 +80,24 @@ export function PostForm({ action, post, error, featuredImageUrl }: Props) {
             className={inputClass}
           />
         </div>
+      </div>
+
+      <div>
+        <label htmlFor="project_id" className={labelClass}>
+          About a project (optional)
+        </label>
+        <select id="project_id" name="project_id" defaultValue={post?.project_id ?? ""} className={inputClass}>
+          <option value="">— None —</option>
+          {projects.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.title}
+            </option>
+          ))}
+        </select>
+        <p className="mt-1 text-xs text-neutral-500">
+          Published posts linked to a project show up as &ldquo;Read the article&rdquo; on that
+          project&apos;s card on the Work page.
+        </p>
       </div>
 
       <FileDropzone

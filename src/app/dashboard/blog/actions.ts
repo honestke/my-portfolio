@@ -51,6 +51,7 @@ function readCommonFields(formData: FormData) {
     .split(",")
     .map((t) => t.trim())
     .filter(Boolean);
+  const project_id = (formData.get("project_id") as string) || null;
   const status = (formData.get("status") as string) || "draft";
   const scheduledForRaw = formData.get("scheduled_for") as string;
   const scheduled_for =
@@ -63,6 +64,7 @@ function readCommonFields(formData: FormData) {
     content,
     category,
     tags,
+    project_id,
     status,
     scheduled_for,
   };
@@ -92,6 +94,7 @@ export async function createPost(formData: FormData) {
 
   revalidatePath("/dashboard/blog");
   revalidatePath("/blog");
+  revalidatePath("/work");
   redirect("/dashboard/blog");
 }
 
@@ -134,6 +137,7 @@ export async function updatePost(formData: FormData) {
 
   revalidatePath("/dashboard/blog");
   revalidatePath("/blog");
+  revalidatePath("/work");
   redirect("/dashboard/blog");
 }
 
@@ -155,4 +159,5 @@ export async function deletePost(formData: FormData) {
 
   revalidatePath("/dashboard/blog");
   revalidatePath("/blog");
+  revalidatePath("/work");
 }
