@@ -28,7 +28,7 @@ window.XI_SETTINGS = {
   brand: 'Xavier Imports & Shop',
   tagline: 'Quality from Around the World.',
   // Placeholders — replace with real details. Empty values show as "to be added".
-  whatsapp: '254700000000',   // digits only, country code first (placeholder number)
+  whatsapp: '254718880567',   // digits only, country code first
   phone: '',
   email: '',
   location: '',
