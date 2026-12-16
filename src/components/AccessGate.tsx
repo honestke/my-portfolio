@@ -1,5 +1,10 @@
-import { Lock } from "lucide-react";
+import { Lock, MessageCircle } from "lucide-react";
 import { enterAcademicCode, requestAcademicAccess } from "@/lib/actions/academic";
+import { TrackedLink } from "@/components/TrackedLink";
+
+const WHATSAPP_URL = `https://wa.me/254718880567?text=${encodeURIComponent(
+  "Hello Honest Solutions, I'd like an access code for the Academic area.",
+)}`;
 
 const inputClass =
   "w-full rounded-lg border border-black/10 bg-white/60 px-3 py-2.5 text-sm text-neutral-900 outline-none transition focus:border-emerald dark:border-white/10 dark:bg-white/5 dark:text-white";
@@ -63,6 +68,22 @@ export function AccessGate({ status }: { status?: string }) {
           >
             Unlock
           </button>
+          <div className="border-t border-black/10 pt-4 text-center dark:border-white/10">
+            <p className="text-xs text-neutral-600 dark:text-neutral-400">
+              Need a code? Message us on WhatsApp
+            </p>
+            <TrackedLink
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noreferrer"
+              eventKind="outbound_click"
+              eventTarget="WhatsApp: academic access"
+              className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-emerald underline-offset-2 hover:underline"
+            >
+              <MessageCircle size={15} />
+              +254 718 880 567
+            </TrackedLink>
+          </div>
         </form>
 
         <form action={requestAcademicAccess} className="glass-panel space-y-4 rounded-2xl p-6">
