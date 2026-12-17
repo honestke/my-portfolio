@@ -26,9 +26,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/portfolio", destination: "/about", permanent: true },
-      // Xavier Imports & Shop is a static site served from public/xavier.
-      { source: "/xavier", destination: "/xavier/index.html", permanent: false },
-      { source: "/xavier/", destination: "/xavier/index.html", permanent: false },
+      // Xavier Imports & Shop now has its own site; old links forward there.
+      { source: "/xavier", destination: "https://xavierimports.vercel.app", permanent: true },
+      { source: "/xavier/:path*", destination: "https://xavierimports.vercel.app", permanent: true },
     ];
   },
 };

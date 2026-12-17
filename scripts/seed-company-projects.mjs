@@ -57,9 +57,9 @@ Next.js, React, Tailwind CSS and Supabase, with Leaflet for the maps.
     category: "Web App",
     kind: "interactive",
     description:
-      "An online storefront for a business that sources cars, electronics, home appliances and lifestyle products from the UK to Kenya, with a vehicle showroom, search, shopping bag and WhatsApp checkout.",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    demo_url: "/xavier/index.html",
+      "An online shop for a business that sources cars, electronics, home appliances and lifestyle products from the UK to Kenya: vehicle showroom, real checkout with order tracking, M-Pesa payments, import requests and an admin dashboard.",
+    technologies: ["HTML", "CSS", "JavaScript", "Node.js", "Express", "PostgreSQL", "M-Pesa"],
+    demo_url: "https://xavierimports.vercel.app",
     github_url: null,
     project_date: "2026-12-13",
     article: {

@@ -153,7 +153,7 @@ export function ProjectForm({ action, project, error, thumbnailUrl, fileUrl }: P
             name="demo_url"
             type="text"
             defaultValue={project?.demo_url ?? ""}
-            placeholder="https://... or /xavier/index.html"
+            placeholder="https://..."
             className={inputClass}
           />
         </div>
