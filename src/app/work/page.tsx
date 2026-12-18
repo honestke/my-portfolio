@@ -14,6 +14,8 @@ import { TechUsageChart } from "@/components/TechUsageChart";
 import { MasonryGallery } from "@/components/MasonryGallery";
 import { YoutubeVideoCard } from "@/components/YoutubeVideoCard";
 import { BotCard } from "@/components/BotCard";
+import { GitHubRepoCard } from "@/components/GitHubRepoCard";
+import { fetchAllGitHubRepos, normalizeGitHubUrl } from "@/lib/github";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -29,6 +31,7 @@ export default async function WorkPage() {
     { data: videos },
     { data: bots },
     { data: articleRows },
+    { data: settings },
   ] = await Promise.all([
       supabase
         .from("projects")
@@ -52,6 +55,7 @@ export default async function WorkPage() {
         .eq("status", "published")
         .not("project_id", "is", null)
         .order("published_at", { ascending: false }),
+      supabase.from("site_settings").select("github_username").eq("id", 1).single(),
     ]);
 
   const articlesByProject: ProjectArticles = {};
@@ -61,6 +65,17 @@ export default async function WorkPage() {
 
   const mainProjects = ((projects ?? []) as Project[]).filter(
     (p) => p.category?.toLowerCase() !== "funzone",
+  );
+
+  // Public GitHub repos that aren't already shown as a curated project above.
+  // New repos appear here by themselves, with no dashboard edits needed.
+  const curatedRepoUrls = new Set(
+    ((projects ?? []) as Project[])
+      .map((p) => normalizeGitHubUrl(p.github_url))
+      .filter((url): url is string => Boolean(url)),
+  );
+  const githubRepos = (await fetchAllGitHubRepos(settings?.github_username)).filter(
+    (repo) => !curatedRepoUrls.has(normalizeGitHubUrl(repo.html_url) ?? ""),
   );
 
   const techCounts = new Map<string, number>();
@@ -101,6 +116,17 @@ export default async function WorkPage() {
             <FilterableProjects projects={mainProjects} articles={articlesByProject} />
           )}
         </section>
+
+        {githubRepos.length > 0 && (
+          <section className="pt-16">
+            <h2 className={sectionTitle}>More on GitHub</h2>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {githubRepos.map((repo) => (
+                <GitHubRepoCard key={repo.id} repo={repo} />
+              ))}
+            </div>
+          </section>
+        )}
 
         {techUsage.length > 0 && (
           <section className="pt-16">
