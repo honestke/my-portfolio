@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import { fetchGitHubRepos } from "@/lib/github";
+import { fetchGitHubRepos, HIDE_FROM_PORTFOLIO_TOPIC } from "@/lib/github";
 import { GitHubRepoCard } from "@/components/GitHubRepoCard";
 import { updateGithubUsername } from "./actions";
 
@@ -18,6 +18,11 @@ export default async function GithubRepositoriesPage() {
       <h1 className="text-2xl font-semibold text-white">GitHub Repositories</h1>
       <p className="mt-2 text-sm text-neutral-400">
         Repos sync automatically from your public GitHub profile — no manual uploads needed.
+      </p>
+      <p className="mt-1 text-sm text-neutral-400">
+        Every public repo also shows on the Work page under &ldquo;More on GitHub&rdquo; within an
+        hour of being pushed. To keep a repo off the site, add the topic{" "}
+        <code className="text-neutral-300">{HIDE_FROM_PORTFOLIO_TOPIC}</code> to it on GitHub.
       </p>
 
       <form action={updateGithubUsername} className="mt-6 flex max-w-md items-end gap-3">
