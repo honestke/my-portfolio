@@ -16,7 +16,7 @@ const project = {
   category: "Web App",
   kind: "interactive",
   description:
-    "A website for a Kenyan business with two divisions: a branding and printing shop with a cart and WhatsApp ordering, and customs clearing and forwarding with a quote request form.",
+    "A website for a Kenyan business with three divisions: a branding and printing shop, an Honest Sports store with a jersey designer and team orders, and customs clearing and forwarding, all with a shared cart and WhatsApp ordering.",
   technologies: ["HTML", "CSS", "JavaScript"],
   demo_url: null,
   github_url: null,
@@ -26,18 +26,25 @@ const project = {
 
 const article = {
   slug: "honest-brand-and-customs-website",
-  title: "Honest Brand & Customs: one site for branding and customs clearing",
+  title: "Honest Brand & Customs: one site for branding, sportswear and customs clearing",
   excerpt:
-    "A shop for branded merchandise and a quote flow for customs clearing, both ending in a WhatsApp conversation.",
+    "A branding shop, a sportswear store with a jersey designer, and a customs quote flow, all ending in a WhatsApp conversation.",
   category: "Projects",
   tags: ["E-commerce", "Logistics", "Kenya"],
-  content: `Honest Brand & Customs runs two businesses under one name: branding and printing, and customs clearing and forwarding. We built one website that serves both.
+  content: `Honest Brand & Customs runs three divisions under one name: branding and printing, sportswear, and customs clearing and forwarding. We built one website that serves all three.
 
 ## Honest Brand
 
 - **Six branding services**: custom apparel, corporate branding, large-format printing, personalised gifts, engraving and business stationery.
 - A **shop** with categories, sizes, minimum order quantities and prices in Kenyan shillings.
 - A **cart** that sends the full order, with the customer's name, delivery area and artwork notes, as a WhatsApp message.
+
+## Honest Sports
+
+- A store for **football jerseys, team kits, tracksuits, training wear, gym wear and accessories**, with search, filters and shop-by-team collections.
+- **Official licensed** shirts are labelled and kept apart from original Honest designs.
+- A **Jersey Studio** where teams pick a style and colours, upload a crest and enter every player's name, number and size, then see a front and back mockup and an estimate.
+- **Bulk team orders** for schools, academies, companies and tournaments, with team prices applied automatically.
 
 ## Honest Customs
 
